@@ -12,8 +12,7 @@
     // Skip the present once this browser has opened it. That can only happen
     // after the unlock time in intro.js.
     try {
-      const testing = Date.now() < Date.parse('2026-12-24T12:00:00-07:00');
-      if (localStorage.getItem(testing ? 'present-opened-test' : 'present-opened-christmas') === 'yes') {
+      if (localStorage.getItem('present-opened-christmas') === 'yes') {
         document.documentElement.classList.remove('intro');
         document.title = 'The Christmas Duck Hunt';
       }
@@ -37,7 +36,7 @@
     </svg>
     <div class="action">
       <button type="button" id="open" hidden>Open the challenge</button>
-      <p id="wait" hidden><span class="timer" id="timer" role="timer"></span> Opens at <span id="opens">6:00 am</span> MST</p>
+      <p id="wait" hidden><span class="timer" id="timer" role="timer"></span> Opens at 6:00 am MST</p>
       <noscript>Turn on JavaScript to open this present.</noscript>
     </div>
     <div class="morning" id="morning"></div>
