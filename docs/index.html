@@ -8,11 +8,18 @@
   <title>The Christmas Duck Hunt</title>
   <link rel="icon" href="assets/duck.svg">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('intro');</script>
 </head>
 <body>
-  <main>
+  <div class="cover" id="cover">
+    <p class="cover-title" id="cover-title">Fifty ducks are ready to hide</p>
+    <div class="flock" id="flock" aria-hidden="true"></div>
+    <button type="button" id="open">Open the challenge</button>
+    <p class="count" id="count" aria-hidden="true" hidden></p>
+  </div>
+  <main id="main">
     <img class="hero" src="assets/duck-santa.svg" alt="A rubber duck in a Santa hat">
-    <h1>The Christmas Duck Hunt</h1>
+    <h1 id="title" tabindex="-1">The Christmas Duck Hunt</h1>
     <div class="poem">
       <p>
         <span>’Twas Christmas Day morning, and all through the house</span>
@@ -33,7 +40,8 @@
         <span>Merry Christmas to all, and may fifty be found!</span>
       </p>
     </div>
-    <div class="flock" role="img" aria-label="Fifty tiny yellow ducks"></div>
+    <img class="peek" src="assets/duck.svg" alt="">
   </main>
+  <script src="intro.js"></script>
 </body>
 </html>
