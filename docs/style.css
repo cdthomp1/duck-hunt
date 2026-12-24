@@ -24,7 +24,7 @@ main:has(.peek) { position: relative; overflow: hidden; padding-bottom: 6rem; }
 .peek { position: absolute; right: 1.375rem; bottom: -1.9rem; width: 5rem; }
 #title:focus { outline: none; }
 
-/* Opening screen: night, before the ducks hide. Only shown when scripts run. */
+/* Opening screen: a present on Christmas Eve night. It gives nothing away about the hunt. Only shown when scripts run. */
 .cover { display: none; }
 .intro { overflow: hidden; }
 .intro .cover {
@@ -41,22 +41,23 @@ main:has(.peek) { position: relative; overflow: hidden; padding-bottom: 6rem; }
   background: var(--deep);
   color: #fff;
   text-align: center;
-  transition: transform .7s cubic-bezier(.7, 0, .2, 1);
+  transition: opacity .35s;
 }
-.intro .cover.away { transform: translateY(-100%); }
-.cover-title { font: 400 clamp(2rem, 10vw, 3.5rem)/1 Caprasimo, Georgia, serif; max-width: 12em; min-height: 2em; display: grid; align-items: end; text-wrap: balance; }
-.flock { display: grid; grid-template-columns: repeat(10, 1fr); width: min(100%, 34rem, 80vh); }
-.flock img { display: block; width: 100%; }
-.cover button, .count { min-height: 3.5rem; font: 400 1.375rem/1.2 Caprasimo, Georgia, serif; }
+.intro .cover.away { opacity: 0; }
+.cover-title { font: 400 clamp(2rem, 10vw, 3.5rem)/1 Caprasimo, Georgia, serif; max-width: 12em; text-wrap: balance; }
+.gift { width: min(62vw, 17rem, 42vh); overflow: visible; }
+.gift g { transform-box: fill-box; transform-origin: 50% 100%; }
+.scrap { position: absolute; left: 0; top: 0; width: .8rem; height: .5rem; }
+.morning { position: absolute; left: 0; top: 0; width: 2px; height: 2px; border-radius: 50%; background: var(--water); visibility: hidden; }
+.cover button { min-height: 3.5rem; font: 400 1.375rem/1.2 Caprasimo, Georgia, serif; }
 .cover button { padding: .75rem 1.75rem; border: 0; border-radius: .6rem; background: #ffc91f; color: var(--deep); cursor: pointer; }
 .cover button:hover { background: #ffd75a; }
 .cover button:active { transform: translateY(2px); }
 .cover button:focus-visible { outline-color: #fff; }
-.count { display: grid; place-items: center; font-variant-numeric: tabular-nums; }
-.cover [hidden] { display: none; }
+.cover button:disabled { visibility: hidden; }
 @media (max-height: 450px) {
   .intro .cover { gap: .75rem; padding: .75rem; }
-  .cover-title { font-size: 1.75rem; max-width: none; min-height: 1em; }
+  .cover-title { font-size: 1.75rem; max-width: none; }
 }
 
 .sign { text-align: center; }
