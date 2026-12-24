@@ -1,7 +1,7 @@
 (() => {
   const UNLOCK = Date.parse('2026-12-25T06:00:00-07:00'); // 6:00 am MST, Christmas Day
   // Christmas Eve test run: opens early, then locks again until UNLOCK.
-  const TEST_START = Date.parse('2026-12-24T10:50:00-07:00');
+  const TEST_START = Date.parse('2026-12-24T09:55:00-07:00');
   const TEST_END = Date.parse('2026-12-24T12:00:00-07:00');
   const SHAKE = 1300; // ms the present rattles before it opens
   const SCRAPS = 60;
@@ -110,7 +110,7 @@
       const m = String(Math.floor(left / 60) % 60).padStart(2, '0');
       const s = String(left % 60).padStart(2, '0');
       $('timer').textContent = `${h}:${m}:${s}`;
-      $('opens').textContent = testing() ? '10:50 am' : '6:00 am';
+      $('opens').textContent = testing() ? '9:55 am' : '6:00 am';
     }
     $('cover-title').textContent = locked
       ? 'Do not open until Christmas morning'
