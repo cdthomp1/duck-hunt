@@ -1,5 +1,8 @@
 (() => {
   const UNLOCK = Date.parse('2026-12-25T06:00:00-07:00'); // 6:00 am MST, Christmas Day
+  // Christmas Eve test run: opens early, then locks again until UNLOCK.
+  const TEST_START = Date.parse('2026-12-24T10:50:00-07:00');
+  const TEST_END = Date.parse('2026-12-24T12:00:00-07:00');
   const SHAKE = 1300; // ms the present rattles before it opens
   const SCRAPS = 60;
   const COLORS = ['#ffc91f', '#d92a40', '#ffffff', '#c9e6ee'];
@@ -96,16 +99,18 @@
   let offset = 0;
   let ticking;
 
+  const testing = () => Date.now() + offset < TEST_END;
+
   function tick() {
-    const left = Math.ceil((UNLOCK - Date.now() - offset) / 1000);
+    const unlock = testing() ? TEST_START : UNLOCK;
+    const left = Math.ceil((unlock - Date.now() - offset) / 1000);
     const locked = left > 0;
     if (locked) {
       const h = Math.floor(left / 3600);
       const m = String(Math.floor(left / 60) % 60).padStart(2, '0');
       const s = String(left % 60).padStart(2, '0');
       $('timer').textContent = `${h}:${m}:${s}`;
-    } else {
-      clearInterval(ticking);
+      $('opens').textContent = testing() ? '10:50 am' : '6:00 am';
     }
     $('cover-title').textContent = locked
       ? 'Do not open until Christmas morning'
@@ -124,12 +129,13 @@
   sync();
   // Check the time again when someone comes back to a page left open overnight.
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && $('open').hidden) sync();
+    if (!document.hidden && !$('open').disabled) sync();
   });
 
   $('open').addEventListener('click', () => {
+    clearInterval(ticking);
     // Storage can be blocked; then the present simply shows again next time.
-    try { localStorage.setItem('present-opened-christmas', 'yes'); } catch {}
+    try { localStorage.setItem(testing() ? 'present-opened-test' : 'present-opened-christmas', 'yes'); } catch {}
     if (calm) return reveal();
     $('open').disabled = true;
     shake();
