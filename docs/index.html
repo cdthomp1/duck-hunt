@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="intro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#c9e6ee">
-  <title>The Christmas Duck Hunt</title>
-  <link rel="icon" href="assets/duck.svg">
+  <title>One More Present</title>
+  <link rel="icon" href="assets/gift.svg">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Show the present only until this browser has opened it once.
-    let opened = false;
-    try { opened = localStorage.getItem('present-opened') === 'yes'; } catch {}
-    if (!opened) document.documentElement.classList.add('intro');
+    // Skip the present once this browser has opened it. That can only happen
+    // after the unlock time in intro.js.
+    try {
+      if (localStorage.getItem('present-opened-christmas') === 'yes') {
+        document.documentElement.classList.remove('intro');
+        document.title = 'The Christmas Duck Hunt';
+      }
+    } catch {}
   </script>
 </head>
 <body>
   <div class="cover" id="cover">
-    <p class="cover-title">There’s one more present to open</p>
+    <p class="cover-title" id="cover-title">There’s one more present to open</p>
     <svg class="gift" id="gift" viewBox="0 0 200 190" aria-hidden="true">
       <g id="box">
         <path d="M22 80h156v98a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8z" fill="#c4162c"/>
@@ -30,7 +34,11 @@
         <path d="M86 46h28v36H86z" fill="#fff"/>
       </g>
     </svg>
-    <button type="button" id="open">Open the challenge</button>
+    <div class="action">
+      <button type="button" id="open" hidden>Open the challenge</button>
+      <p id="wait" hidden><span class="timer" id="timer" role="timer"></span> Opens at 6:00 am MST</p>
+      <noscript>Turn on JavaScript to open this present.</noscript>
+    </div>
     <div class="morning" id="morning"></div>
   </div>
   <main id="main">

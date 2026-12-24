@@ -1,4 +1,5 @@
 (() => {
+  const UNLOCK = Date.parse('2026-12-25T06:00:00-07:00'); // 6:00 am MST, Christmas Day
   const SHAKE = 1300; // ms the present rattles before it opens
   const SCRAPS = 60;
   const COLORS = ['#ffc91f', '#d92a40', '#ffffff', '#c9e6ee'];
@@ -15,6 +16,7 @@
 
   function reveal() {
     main.inert = false;
+    document.title = 'The Christmas Duck Hunt';
     scrollTo(0, 0);
     $('title').focus({ preventScroll: true });
     cover.classList.add('away');
@@ -75,9 +77,59 @@
     setTimeout(reveal, 1700);
   }
 
+  // How far this device's clock is from the web server's, so changing the
+  // device's clock doesn't open the present early. If the server can't be
+  // reached, trust the device rather than risk staying locked.
+  async function clockOffset() {
+    try {
+      const res = await fetch(location.pathname, {
+        method: 'HEAD',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(4000),
+      });
+      return (Date.parse(res.headers.get('date')) - Date.now()) || 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  let offset = 0;
+  let ticking;
+
+  function tick() {
+    const left = Math.ceil((UNLOCK - Date.now() - offset) / 1000);
+    const locked = left > 0;
+    if (locked) {
+      const h = Math.floor(left / 3600);
+      const m = String(Math.floor(left / 60) % 60).padStart(2, '0');
+      const s = String(left % 60).padStart(2, '0');
+      $('timer').textContent = `${h}:${m}:${s}`;
+    } else {
+      clearInterval(ticking);
+    }
+    $('cover-title').textContent = locked
+      ? 'Do not open until Christmas morning'
+      : 'There’s one more present to open';
+    $('wait').hidden = !locked;
+    $('open').hidden = locked;
+  }
+
+  async function sync() {
+    offset = await clockOffset();
+    clearInterval(ticking);
+    ticking = setInterval(tick, 250);
+    tick();
+  }
+
+  sync();
+  // Check the time again when someone comes back to a page left open overnight.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && $('open').hidden) sync();
+  });
+
   $('open').addEventListener('click', () => {
     // Storage can be blocked; then the present simply shows again next time.
-    try { localStorage.setItem('present-opened', 'yes'); } catch {}
+    try { localStorage.setItem('present-opened-christmas', 'yes'); } catch {}
     if (calm) return reveal();
     $('open').disabled = true;
     shake();

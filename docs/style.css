@@ -22,7 +22,7 @@ h1 {
 .tail-duck { display: block; width: 5rem; margin: 2rem 0 0 auto; }
 #title:focus { outline: none; }
 
-/* Opening screen: a present on Christmas Eve night. It gives nothing away about the hunt. Only shown when scripts run. */
+/* Opening screen: a present on Christmas Eve night. It gives nothing away about the hunt. */
 .cover { display: none; }
 .intro { overflow: hidden; }
 .intro .cover {
@@ -47,6 +47,9 @@ h1 {
 .gift g { transform-box: fill-box; transform-origin: 50% 100%; }
 .scrap { position: absolute; left: 0; top: 0; width: .8rem; height: .5rem; }
 .morning { position: absolute; left: 0; top: 0; width: 2px; height: 2px; border-radius: 50%; background: var(--water); visibility: hidden; }
+.action { min-height: 5rem; display: grid; place-items: center; }
+.action [hidden] { display: none; }
+.timer { display: block; font: 400 2rem/1.3 Caprasimo, Georgia, serif; color: #ffc91f; font-variant-numeric: tabular-nums; }
 .cover button { min-height: 3.5rem; font: 400 1.375rem/1.2 Caprasimo, Georgia, serif; }
 .cover button { padding: .75rem 1.75rem; border: 0; border-radius: .6rem; background: #ffc91f; color: var(--deep); cursor: pointer; }
 .cover button:hover { background: #ffd75a; }
