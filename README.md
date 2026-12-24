@@ -15,6 +15,10 @@ There is nothing to install. To change the poem, edit `docs/index.html`.
 
 ## Publish it
 
+**Vercel:** import the repository. `vercel.json` tells it to serve `docs/`.
+Print the QR sign from the production address, not a preview link, because
+preview links can ask visitors to log in.
+
 **GitHub Pages:** in the repository, go to Settings → Pages, choose
 "Deploy from a branch", pick the branch and the `/docs` folder, and save.
 
