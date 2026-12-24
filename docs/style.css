@@ -1,0 +1,50 @@
+@font-face { font-family: Caprasimo; src: url(assets/caprasimo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Bitter; src: url(assets/bitter.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root { --water: #c9e6ee; --deep: #12343b; --red: #b01226; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--water);
+  color: var(--deep);
+  font: 500 1.125rem/1.6 Bitter, Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.375rem 3rem; }
+h1 {
+  font: 400 clamp(2.75rem, 15.5vw, 5.25rem)/.9 Caprasimo, Georgia, serif;
+  color: var(--red);
+  text-wrap: balance;
+}
+.hero { width: clamp(8rem, 40vw, 12rem); display: block; margin-bottom: .75rem; transform-origin: 50% 90%; }
+.poem { margin-top: 2rem; }
+.poem p + p { margin-top: 1.5rem; }
+.poem span { display: block; padding-left: 1.25em; text-indent: -1.25em; }
+.flock {
+  margin-top: 2.75rem;
+  aspect-ratio: 2 / 1;
+  background: url(assets/duck.svg) 0 0 / 10% 20%;
+}
+
+.sign { text-align: center; }
+.sign .hero { margin-inline: auto; }
+.sign h1 { font-size: clamp(3rem, 13vw, 5rem); }
+#code { margin: 1.75rem auto 1rem; width: min(100%, 22rem); background: #fff; }
+#code svg { display: block; width: 100%; height: auto; }
+#address { overflow-wrap: anywhere; }
+.setup { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--deep); text-align: left; }
+.setup input, .setup button { font: inherit; color: inherit; width: 100%; padding: .65rem .8rem; border: 2px solid var(--deep); border-radius: .4rem; background: #fff; }
+.setup button { margin-top: .75rem; background: var(--deep); color: #fff; cursor: pointer; }
+.setup button:hover { background: #1d4d57; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+#warning { color: var(--red); margin: .5rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero { animation: bob 3.2s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: rotate(-3deg); } to { transform: rotate(4deg) translateY(-4px); } }
+}
+@media print {
+  @page { margin: 1.5cm; }
+  body { background: #fff; }
+  .setup { display: none; }
+  .hero { animation: none; }
+}

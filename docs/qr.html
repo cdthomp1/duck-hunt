@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Duck Hunt QR Code</title>
+  <link rel="icon" href="assets/duck.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sign">
+    <img class="hero" src="assets/duck-santa.svg" alt="">
+    <h1>Scan to start the hunt</h1>
+    <div id="code" role="img" aria-label="QR code for the duck hunt website"></div>
+    <p id="address"></p>
+    <div class="setup">
+      <label for="url">The code opens this address</label>
+      <input id="url" type="url" autocomplete="off" spellcheck="false">
+      <p id="warning" role="status"></p>
+      <button type="button" onclick="print()">Print the sign</button>
+    </div>
+  </main>
+  <script src="assets/qrcode.js"></script>
+  <script>
+    const input = document.getElementById('url');
+    const code = document.getElementById('code');
+    const address = document.getElementById('address');
+    const warning = document.getElementById('warning');
+
+    function draw() {
+      const url = input.value.trim();
+      code.textContent = address.textContent = warning.textContent = '';
+      let parsed;
+      try { parsed = new URL(url); } catch {}
+      if (!parsed || !/^https?:$/.test(parsed.protocol)) {
+        warning.textContent = 'Enter the full address, starting with https://';
+        return;
+      }
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      code.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 32, scalable: true });
+      address.textContent = url;
+      if (/^(localhost|127\.|\[::1\])/.test(parsed.hostname)) {
+        warning.textContent = 'This address only works on this computer. Publish the site, then open this page there to print.';
+      }
+    }
+
+    // Default to the homepage of wherever this page is hosted.
+    input.value = new URL('./', location.href).href;
+    input.addEventListener('input', draw);
+    draw();
+  </script>
+</body>
+</html>
