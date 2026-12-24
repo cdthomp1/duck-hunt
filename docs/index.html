@@ -8,7 +8,12 @@
   <title>The Christmas Duck Hunt</title>
   <link rel="icon" href="assets/duck.svg">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('intro');</script>
+  <script>
+    // Show the present only until this browser has opened it once.
+    let opened = false;
+    try { opened = localStorage.getItem('present-opened') === 'yes'; } catch {}
+    if (!opened) document.documentElement.classList.add('intro');
+  </script>
 </head>
 <body>
   <div class="cover" id="cover">

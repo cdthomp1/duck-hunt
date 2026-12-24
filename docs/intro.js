@@ -9,6 +9,8 @@
   const main = $('main');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (!root.classList.contains('intro')) return cover.remove();
+
   main.inert = true;
 
   function reveal() {
@@ -74,6 +76,8 @@
   }
 
   $('open').addEventListener('click', () => {
+    // Storage can be blocked; then the present simply shows again next time.
+    try { localStorage.setItem('present-opened', 'yes'); } catch {}
     if (calm) return reveal();
     $('open').disabled = true;
     shake();
