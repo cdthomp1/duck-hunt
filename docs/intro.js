@@ -1,5 +1,5 @@
 (() => {
-  const UNLOCK = Date.parse('2026-12-25T08:00:00-07:00'); // 8:00 am MST, Christmas Day
+  const UNLOCK = Date.parse('2026-12-25T08:30:00-07:00'); // 8:30 am MST, Christmas Day
   const SHAKE = 1300; // ms the present rattles before it opens
   const SCRAPS = 60;
   const COLORS = ['#ffc91f', '#d92a40', '#ffffff', '#c9e6ee'];
